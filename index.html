@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOTM | The Gray Fog Library</title>
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon3.png" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS (setelah Bootstrap agar bisa override) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+      <div class="container-fluid px-4">
+        <!-- Logo -->
+        <a class="navbar-brand logo" href="#home">LORD OF THE MYSTERIES</a>
+
+        <!-- Hamburger Toggle (Bootstrap) -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="toggler-icon">&#9776;</span>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto gap-lg-3 text-center py-3 py-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#library">Arcana</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#sequences">Sequences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#the-fog">Tarot Club</a>
+            </li>
+          </ul>
+          <div class="profile-avatar ms-lg-3 d-none d-lg-block">🧐</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container-fluid px-4 px-md-5">
+        <div class="meta-container mb-3">
+          <span class="lore-tag active" id="btn-chronicles"
+            >Chronicles of the Beyond</span
+          >
+          <span class="lore-tag" id="btn-epoch">Fifth Epoch</span>
+        </div>
+        <h1 class="main-title">THE PATHS OF <br />DIVINITY</h1>
+        <p id="lore-desc">
+          "Di balik kabut sejarah yang terlupakan, terdapat 22 jalur menuju
+          keilahian di mana setiap langkah adalah pertaruhan antara kewarasan
+          dan kekuatan absolut. Pengetahuan adalah kutukan yang manis dan
+          kekuatan selalu menuntut tumbal, memaksa setiap pencari takdir untuk
+          memilih antara menjadi dewa yang bertakhta di atas awan atau hancur
+          menjadi monster tanpa jiwa di kedalaman kegelapan."
+        </p>
+        <div class="action-buttons d-flex flex-wrap gap-3">
+          <a href="#sequences" class="btn btn-primary">About Pathways</a>
+          <a href="#the-fog" class="btn btn-glass">Tarot Club</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LIBRARY SECTION ===== -->
+    <section id="library">
+      <div class="library-bg" id="dynamic-bg"></div>
+      <div class="library-content container-fluid px-4 px-md-5">
+        <div class="library-header">
+          <h2 id="selected-path-title">THE FOOL</h2>
+          <p class="path-subtitle" id="selected-path-desc">
+            Seer, Magician, and the Master of Puppets. Control the strings of
+            destiny.
+          </p>
+        </div>
+        <div class="carousel-container">
+          <div
+            class="nav-arrow arrow-left d-none d-md-flex"
+            onclick="scrollLibrary(-1)"
+          >
+            &#10094;
+          </div>
+          <div class="card-wrapper" id="card-wrapper"></div>
+          <div
+            class="nav-arrow arrow-right d-none d-md-flex"
+            onclick="scrollLibrary(1)"
+          >
+            &#10095;
+          </div>
+        </div>
+        <p class="scroll-hint-carousel d-md-none">
+          ← Geser kartu untuk menjelajahi Arcana →
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SEQUENCES SECTION ===== -->
+    <section id="sequences">
+      <div class="sequences-container container-fluid px-4 px-md-5">
+        <div class="table-header mb-4">
+          <h2>The 22 Pathways Table</h2>
+          <p>From Low Sequence to Above the Sequence</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table table-borderless">
+            <thead>
+              <tr>
+                <th class="sticky-col">Pathways</th>
+                <th>Seq 9</th>
+                <th>Seq 8</th>
+                <th>Seq 7</th>
+                <th>Seq 6</th>
+                <th>Seq 5</th>
+                <th class="highlight-saint">Seq 4 (Saint)</th>
+                <th class="highlight-saint">Seq 3</th>
+                <th class="highlight-angel">Seq 2 (Angel)</th>
+                <th class="highlight-angel">Seq 1</th>
+                <th class="highlight-god">Seq 0 (God)</th>
+                <th class="highlight-ats">Above Seq</th>
+              </tr>
+            </thead>
+            <tbody id="sequence-tbody">
+              <!-- Diisi oleh JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">
+          * Geser horizontal untuk melihat tingkat Godhood →
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== TAROT CLUB SECTION ===== -->
+    <section id="the-fog">
+      <div class="fog-container">
+        <!-- Kiri: Info -->
+        <div class="fog-left">
+          <div class="header-meta">
+            <span class="year-meta">SEFIRAH CASTLE</span>
+            <img
+              id="member-icon"
+              src="img/pathway/f.png"
+              alt="Pathway Icon"
+              class="pathway-icon"
+            />
+          </div>
+          <!-- <br> awal agar tampilan pertama sama dengan hasil changeMember() -->
+          <h1 id="member-name" class="honorific-title">THE<br />FOOL</h1>
+          <div class="fog-description">
+            <p id="member-quote" class="quote">
+              "I won't lose too much, just myself. There are always some things
+              that are more important than others."
+            </p>
+            <p id="member-lore" class="lore-text">
+              Klein Moretti is the main protagonist of Lord of Mysteries, and an
+              important side character of Circle of Inevitability. He is also
+              the mysterious leader of the Tarot Club known as The Fool and a
+              Transmigrator who comes from the modern era. He is the 'Blessed'
+              of the Evernight Goddess.
+            </p>
+          </div>
+          <div class="fog-nav">
+            <div class="nav-btn" onclick="changeMember(-1)">
+              <span>←</span> PREV
+            </div>
+            <div class="nav-btn" onclick="changeMember(1)">
+              NEXT <span>→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Gambar Karakter -->
+        <div class="fog-right">
+          <div class="character-overlay"></div>
+          <img
+            id="member-img"
+            src="img/sefirah/km.png"
+            alt="The Fool"
+            class="main-character-img"
+          />
+          <div class="bottom-gradient-overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODAL ===== -->
+    <div id="image-modal" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+      <span id="close-modal" role="button" aria-label="Tutup">&times;</span>
+      <img id="modal-img" alt="Preview" />
+    </div>
+
+    <!-- Bootstrap 5 JS (bundle dengan Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
